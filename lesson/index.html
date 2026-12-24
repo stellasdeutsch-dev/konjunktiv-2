@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="../media/p1-home.webp">
 <link rel="icon" href="../favicon.png">
+<script defer src="../assets/gsap-bundle.min.js"></script>
 <link rel="apple-touch-icon" href="../favicon.png">
 <title>Konjunktiv II по-человечески</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,6 +539,145 @@ button,.btn,.chip,.link,.tab,.vchip,.vstep-l,.vtag,.vlabels,.tk,.formula span,.p
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 </style>
+<style data-polish>
+/* --- layout fixes --- */
+p,li,.lead,.vnote,.real-ru,.sent-tr,.wo-cap,.pol-note,.slot-ru,.q-exp,.b-msg,.real-note,.callout p{hyphens:manual;-webkit-hyphens:manual}
+.nav{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+.vchip,.tabs button,.seg button{min-height:44px}
+.dots button{width:44px;height:44px}
+.nav .btn{min-height:44px}
+.hero-cta .link{padding-block:10px}
+.band.dk{margin-top:18px}
+.marq{padding-block:34px}
+/* the pills stand beside the screen text, not on it */
+@media (max-width:959px){.orb.o1{top:3%}.orb.o2{top:46%;right:-4px}.orb.o3{bottom:20%;left:-4px}}
+@media (min-width:960px){.orb.o3{bottom:19%;left:0}}
+@media (min-width:1100px){.display{font-size:74px}
+  .split>:has(>.conj),#s1 .split>:has(+.machine),#s2 .split>:first-child,#s6 .split>:first-child,#s7 .split>:first-child{position:sticky;top:96px}}
+@media (min-width:760px){.strip div{font-size:20px;padding:0 12px}}
+
+h2.h b{display:inline-block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-delay:0s!important}}
+
+/* the umlaut is two dots: the letter stays, only the dots fall on it */
+.vword .ch.um{position:relative;color:transparent;animation:none}
+.vword .ch.um::before,.vword .ch.um::after{content:attr(data-c);position:absolute;left:0;right:0;top:0;text-align:center;color:var(--ink)}
+.vword .ch.um::before{clip-path:inset(36% -10% -10% -10%)}
+.vword .ch.um::after{clip-path:inset(-20% -10% 64% -10%)}
+.tk.v1,.tk.v2{position:relative;z-index:2}
+.off,.off *:not(.w),.off *::before,.off *::after{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn:active,.vchip:active,.seg button:active,.dots button:active,.tabs button:active,.b-tok:active,.b-ctl button:active,.q-opt:active:not(:disabled){transform:scale(.96)}
+  @media (hover:hover){.sit,.ch-card{transition:transform .25s var(--ease),background .25s}.sit:hover,.ch-card:hover{transform:translateY(-3px);background:var(--mist-2)}}
+  @keyframes dots{0%{opacity:0;transform:translateY(-1.1em)}15%{opacity:1}55%{transform:none}72%{transform:translateY(-.16em)}100%{transform:none}}
+  @keyframes squash{0%,40%{transform:none}55%{transform:scaleY(.9)}100%{transform:none}}
+  .vword .ch.um{animation:squash .75s var(--ease) both;transform-origin:50% 90%}
+  .vword .ch.um::after{animation:dots .75s cubic-bezier(.45,.05,.55,1) both}
+  /* the ending docks from the right */
+  @keyframes dock{0%{opacity:0;transform:translateX(1.3em)}60%{opacity:1;transform:translateX(-.05em)}100%{transform:none}}
+  .vword .ch.tail{animation:dock .6s var(--ease) both}
+  /* the helper verb drives in front */
+  @keyframes front{from{opacity:0;transform:translateX(-.9em)}}
+  .vword.fin .ch.lead{animation:front .5s var(--ease) both}
+  .sic *{animation-iteration-count:3!important}
+  @keyframes soft{45%{transform:scale(1.05)}}
+  @keyframes miss{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+  .q-opt.ok{animation:soft .42s var(--ease)}
+  .q-opt.bad{animation:miss .38s ease-in-out}
+  .q-q .gap.ok{animation:wIn .4s var(--ease)}
+}
+
+/* ==== phone, texture, photo ==== */
+:root{--txp:url(../media/tx-paper.webp);--dot:url(../media/tx-half.webp);--out:cubic-bezier(.22,1,.36,1);
+  --jag:49% 0,46% 7%,51% 15%,45% 24%,50% 33%,46% 41%,53% 50%,47% 59%,52% 68%,46% 77%,51% 86%,47% 94%,50% 100%}
+body{background:var(--txp) 0 0/256px,var(--paper)}html,body{overflow-x:clip}
+.nav{background:var(--txp) 0 0/256px,var(--paper)}
+
+/* first screen: grey reality is torn away, the dream behind it is in colour */
+.hero{padding-top:14px}.hero .lead{margin:14px 0 16px}
+.display{font-size:clamp(38px,10.600vw,86px)}
+.tear{position:relative;height:clamp(290px,37svh,330px);margin:14px -16px 0;overflow:hidden;cursor:pointer;clip-path:polygon(0 3%,9% 0,21% 3%,34% 1%,47% 4%,60% 0,74% 3%,88% 1%,100% 4%,100% 97%,90% 100%,77% 97%,63% 99%,49% 96%,36% 100%,22% 97%,10% 100%,0 97%)}
+.load>.tear{animation:none}
+.tdream{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;object-position:50% 40%}
+.tp{position:absolute;inset:0;display:block}
+.tp img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.5)}
+.tp i{position:absolute;inset:0;background:var(--txp) 0 0/256px,#FBFAF4}
+.tl2 img{clip-path:polygon(0 0,var(--jag),0 100%)}.tl2 i{clip-path:polygon(0 0,var(--jag),0 100%);transform:translate(9px,3px)}
+.tr2 img{clip-path:polygon(100% 0,var(--jag),100% 100%)}.tr2 i{clip-path:polygon(100% 0,var(--jag),100% 100%);transform:translate(-9px,-3px)}
+.tr2{visibility:hidden}.tl2{transform:rotate(-2.500deg) translate(-3%,2%) scale(1.04);filter:drop-shadow(8px 4px 7px rgba(0,0,0,.5))}
+.tn{position:absolute;z-index:3;font-size:21px;line-height:1.1;font-weight:500;padding:11px 14px 12px;white-space:nowrap}
+.tn b{font-weight:800}
+.n1{left:14px;bottom:30px;background:var(--ink);color:#fff;transform:rotate(-4deg);border-radius:3px}
+.n2{right:12px;top:26px;background:var(--dot) 0 0,var(--lime);transform:rotate(3deg);font-size:25px;box-shadow:0 12px 16px -8px rgba(0,0,0,.6);clip-path:polygon(0 4%,5% 0,95% 3%,100% 0,98% 50%,100% 100%,60% 97%,3% 100%,1% 50%)}
+.ae{position:relative;display:inline-block}.ae s{position:absolute;top:.12em;width:.15em;height:.15em;border-radius:50%;background:var(--ink)}.ae s:nth-of-type(1){left:16%}.ae s:nth-of-type(2){left:54%}
+.hero-cta .btn{min-height:56px;font-weight:600}
+.btn{min-height:52px;box-shadow:0 4px 0 #4C4C45;transition:transform .16s var(--out),box-shadow .16s}
+.btn.lime{box-shadow:0 4px 0 #8F9A12}.btn.ghost{box-shadow:none}
+.btn:active{transform:translateY(3px) scale(.98)!important;box-shadow:0 1px 0 #4C4C45}
+.nav .btn{min-height:46px;box-shadow:none}
+.vchip,.tabs button,.seg button,.b-ctl button,.dots button{min-height:48px}.b-tok{min-height:48px;font-size:17px}.q-opt{min-height:58px}
+@media (max-width:759px){.hero-cta .btn{width:100%;justify-content:space-between}.hero-cta .link{margin-inline:auto;padding:6px}
+  .stage{margin-top:8px}.stat{min-height:0;gap:18px}.stats .stat:first-child{flex-direction:row;align-items:center;gap:20px}.stats .stat:first-child p{margin:0}
+  .prob,.fold{min-height:0}.prob h3{padding-top:22px;margin-top:0}.sit{min-height:0;padding:20px 18px}.sit .nt{margin-top:4px}.vctl .btn:last-child{flex:1;justify-content:space-between}.vctl{display:flex;gap:10px}
+  .wo-ctl .btn,.slot .btn.lime,.q-next{width:100%;justify-content:space-between}}
+
+/* paper, stickers, tape */
+.stat,.prob,.machine,.route,.sit,.ch-card,.quiz,.wo,.real,.poster-wrap{background:var(--txp) 0 0/256px,var(--mist)}
+.stat.l,.fold{background:var(--dot) 0 0,var(--lime)}
+.stat,.sit,.ch-card{border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 22px -20px rgba(0,0,0,.6)}
+.stats .stat:nth-child(1){rotate:-1deg}.stats .stat:nth-child(2){rotate:.8deg}.stats .stat:nth-child(3){rotate:-.6deg}
+.band{background:var(--dot) 0 0,var(--lime);box-shadow:0 10px 14px -10px rgba(0,0,0,.5)}.band.dk{background:var(--ink)}
+.quote::before{content:"\201E";color:var(--lime);-webkit-text-stroke:2px var(--ink);top:-52px}
+.quote{padding-top:46px}
+.sit:nth-child(4n+1),.sit:nth-child(4n+4){background:var(--dot) 0 0,var(--lime)}
+.sit:nth-child(4n+1) .nt i,.sit:nth-child(4n+4) .nt i,.sit:nth-child(4n+4) .qb{background:var(--ink);color:var(--lime)}
+.sit:nth-child(4n+1) .tr,.sit:nth-child(4n+4) .tr{color:#4A4B22}
+.sit::before{content:"";position:absolute;left:50%;top:-11px;width:92px;height:24px;margin-left:-46px;background:rgba(214,206,176,.86);rotate:-2.500deg;clip-path:polygon(3% 0,97% 4%,100% 28%,96% 52%,100% 78%,97% 100%,3% 96%,0 70%,4% 46%,0 22%)}
+.sit:nth-child(even)::before{rotate:3deg}.sit .ex{font-size:25px;font-weight:400}.sic{width:58px;height:58px}.rail{gap:26px 14px}
+
+/* fact or dream: the photo behind the sentence changes with the mood */
+.real{padding:16px}.real-top .seg{width:100%}.real-top .seg button{flex:1}
+.real-stage{height:330px;margin:14px -16px 0;overflow:hidden}
+.real-stage::before{content:"";position:absolute;inset:0;background:url(../media/ph-real.webp) 50% 40%/cover;filter:grayscale(1) contrast(1.12) brightness(1.35);transition:transform 1s var(--out),opacity .6s;clip-path:polygon(0 4%,14% 0,31% 4%,49% 1%,67% 5%,83% 1%,100% 4%,100% 96%,86% 100%,69% 96%,52% 99%,34% 95%,17% 100%,0 96%)}
+.real-stage.dream::before{opacity:.16;transform:scale(1.14)}
+.real-stage::after{content:"";position:absolute;left:50%;top:50%;width:100%;max-width:470px;aspect-ratio:46/26;background:url(../media/ph-dream.webp) 50% 38%/cover;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .4s;
+  --cl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 260' preserveAspectRatio='none'%3E%3Cpath d='M96 214C44 214 26 150 78 132 62 76 128 44 170 80 188 30 262 22 290 70 330 36 404 62 396 118 446 130 446 206 388 212 372 236 316 238 296 216 272 240 206 242 186 218 160 236 110 236 96 214Z'/%3E%3C/svg%3E") 50%/100% 100% no-repeat;-webkit-mask:var(--cl);mask:var(--cl)}
+.real-stage.dream::after{opacity:1;transform:translate(-50%,-50%) scale(1.16)}
+.real-stage.dream .cloud{transform:translate(-50%,-50%) scale(1.26)}
+.real-card,.real-stage.dream .real-card{border-radius:4px;padding:16px 20px;box-shadow:0 18px 20px -12px rgba(0,0,0,.7)}
+.real-stage.dream .real-card{background:var(--dot) 0 0,var(--lime);transform:translateY(34px) rotate(-2.500deg)}
+.real-stamp{z-index:3;top:18px;right:18px;font-size:17px;border-width:3px;color:#B3261E;border-color:#B3261E;border-radius:4px;background:var(--txp),#FBFAF4;padding:8px 14px}
+.real-stage.dream .real-stamp{color:var(--ink);border-color:var(--ink)}
+.real-note{margin-top:14px;font-size:16px}
+
+/* the train has left */
+.trn{position:relative;height:150px;margin:14px -18px 6px;overflow:hidden;background:var(--ink);display:grid;place-items:center}
+.trn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.6,0,.9,.5)}
+.trn.gone img{transform:translateX(-104%) skewX(-6deg)}
+.trn b{font-size:30px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--lime);background:repeating-linear-gradient(90deg,transparent 0 1.380em,#000 1.380em 1.440em);opacity:0;transform:rotateX(90deg);transition:none}
+.trn.gone b{opacity:1;transform:none;transition:opacity .2s .8s,transform .6s .8s var(--out)}
+.conj,.polite,.slot{background:var(--txp) 0 0/256px,var(--ink)}
+.vstage{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line),0 14px 16px -14px rgba(0,0,0,.4);background:var(--txp) 0 0/256px,var(--paper)}
+.vword{font-size:clamp(52px,15vw,84px)}
+.brick{border-radius:5px;font-size:22px;padding:11px 20px}
+.num{border-radius:50%;width:52px;height:52px;font-weight:700;font-size:20px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+@media (max-width:374px){.tn{font-size:18px}.n2{font-size:21px}}
+@media (min-width:760px){
+  .tear{margin-inline:0;height:300px}.hero-grid{align-items:start}.tn{font-size:24px}.n2{font-size:30px;right:26px}
+  .real-stage{height:380px;margin-inline:-32px}.real-top .seg{width:auto}.trn{margin-inline:-28px;height:200px}
+}
+@media (min-width:1100px){.display{font-size:62px}}
+:root{--veil:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6))}
+body,.nav{background:var(--veil),var(--txp) 0 0/256px,var(--paper)}
+.stat,.prob,.machine,.route,.sit:nth-child(n),.ch-card,.quiz,.wo,.real,.poster-wrap{background:linear-gradient(rgba(244,244,241,.45),rgba(244,244,241,.45)),var(--txp) 0 0/256px,var(--mist)}
+.stat.l,.sit:nth-child(4n+1),.sit:nth-child(4n+4){background:var(--dot) 0 0,var(--lime)}
+.tdream{left:38%;width:62%;height:118%;object-position:50% 50%}
+.real-stage::after{background-position:50% 62%}
+.seg button{white-space:nowrap}
+@media (min-width:760px){.real-stage{margin-inline:-16px}}
+/* ==== end ==== */
+</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -572,6 +712,13 @@ button,.btn,.chip,.link,.tab,.vchip,.vstep-l,.vtag,.vlabels,.tk,.formula span,.p
     <div class="hero-grid">
       <div class="load">
         <h1 class="display">Грамматика всех ваших <b>“бы”</b></h1>
+        <div class="tear" id="tear" aria-hidden="true">
+          <img class="tdream" src="../media/ph-dream.webp" alt="" width="560" height="700" decoding="async">
+          <span class="tp tr2"><i></i><img src="../media/ph-real.webp" alt="" width="760" height="507" decoding="async"></span>
+          <span class="tp tl2"><i></i><img src="../media/ph-real.webp" alt="" width="760" height="507" decoding="async"></span>
+          <span class="tn n1" lang="de">Ich <b>habe</b> Zeit.</span>
+          <span class="tn n2" lang="de">Ich <b>h<span class="ae">a<s></s><s></s></span>tte</b> Zeit!</span>
+        </div>
         <p class="lead">Konjunktiv II пугает названием. На деле это три слова и пара правил. Разберём за 10 минут, с картинками и без таблиц на полэкрана.</p>
         <div class="hero-cta">
           <a class="btn" href="#intro">Погнали разбирать<span class="ar"><svg><use href="#i-down"/></svg></span></a>
@@ -756,6 +903,7 @@ button,.btn,.chip,.link,.tab,.vchip,.vstep-l,.vtag,.vlabels,.tk,.formula span,.p
             <button type="button" data-mode="now" aria-pressed="true">Сейчас</button>
             <button type="button" data-mode="past" aria-pressed="false">Тогда</button>
           </div>
+          <div class="trn" id="trn" aria-hidden="true"><b lang="de">abgefahren</b><img src="../media/ph-train.webp" alt="" width="760" height="380" loading="lazy" decoding="async"></div>
           <svg viewBox="0 0 600 250" aria-hidden="true">
             <path class="blob" id="b-past" d="M84 132 C92 96,150 90,182 108 C214 126,218 166,192 188 C166 210,108 208,88 186 C70 166,78 150,84 132 Z"/>
             <path class="blob on" id="b-now" d="M418 92 C438 58,502 56,528 84 C554 112,544 150,514 166 C484 182,434 174,418 150 C404 128,408 110,418 92 Z"/>
@@ -1323,5 +1471,92 @@ function face(i){
 })();
 </script>
 
+<script data-polish>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* verb machine: split the change into dots, ending and helper verb */
+  function forge(){
+    var w = $('#vword'); if(!w || !window.MutationObserver) return;
+    new MutationObserver(function(){
+      var ch = $$('.ch', w);
+      ch.forEach(function(c, i){
+        var t = c.textContent;
+        if(c.classList.contains('chg')){
+          if(/[\u00e4\u00f6\u00fc]/.test(t)){ c.dataset.c = t; c.classList.add('um'); }
+          else if(i === ch.length - 1) c.classList.add('tail');
+        }
+        if(w.classList.contains('fin') && ch.length > 6 && i < 5) c.classList.add('lead');
+      });
+    }).observe(w, {childList:true});
+  }
+
+  /* word order: a verb that changes place jumps over its neighbours */
+  function hop(){
+    var dots = $('#wodots'), line = $('#woline'); if(still || !dots || !line || !Element.prototype.animate) return;
+    var last = 0;
+    new MutationObserver(function(){
+      var n = $$('button', dots).findIndex(function(b){ return b.getAttribute('aria-current') === 'true'; });
+      if(n < 0 || n === last) return;
+      var from = last; last = n;
+      if(from + n === 1) return;
+      $$(n === 2 ? '.tk.v1' : '.tk.v1,.tk.v2', line).forEach(function(v, i){
+        v.animate([{translate:'0 0'}, {translate:'0 ' + (i ? 46 : -58) + 'px'}, {translate:'0 0'}], {duration:750, easing:'cubic-bezier(.35,0,.3,1)'});
+      });
+    }).observe(dots, {subtree:true, attributes:true, attributeFilter:['aria-current']});
+  }
+
+  /* endless motion rests while it is off screen */
+  function rest(){
+    if(still || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('off', !e.isIntersecting); }); });
+    $$('.stage,.marq,.poster,.sic,.cloud,.slot').forEach(function(el){ io.observe(el); });
+  }
+  [forge, hop, rest].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } });
+})();
+</script>
+<script data-polish>
+(function(){
+  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* past mode: the train is gone, only the board is left */
+  var trn = $('#trn'), route = $('#route');
+  if(trn && route) route.addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if(b) trn.classList.toggle('gone', b.dataset.mode === 'past'); });
+
+  function init(){
+    var G = !still && window.gsap; if(!G || !window.ScrollTrigger) return; G.registerPlugin(ScrollTrigger);
+    var box = $('#tear');
+    if(box){
+      var L = $('.tl2', box), R = $('.tr2', box), dots = $$('.ae s', box), tl;
+      var run = function(d){
+        if(tl) tl.kill();
+        tl = G.timeline({delay:d || 0});
+        tl.set(R, {visibility:'visible', x:0, y:0, rotation:0, scale:1.04}).set(L, {rotation:0, xPercent:0, yPercent:0, scale:1.04}).set('.n2', {opacity:0}).set(dots, {opacity:0})
+          .fromTo('.n1', {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.35, ease:'back.out(2)'}, 0)
+          .to(R, {x:7, rotation:.8, duration:.16, ease:'power2.in'}, .65).to(R, {x:14, rotation:2.4, duration:.12, ease:'steps(3)'}, .81)
+          .to(R, {x:70, y:430, rotation:26, transformOrigin:'50% 100%', duration:.8, ease:'power2.in'}, .95)
+          .to(L, {rotation:-2.5, xPercent:-3, yPercent:2, duration:.7, ease:'back.out(1.6)'}, .95)
+          .fromTo('.tdream', {scale:1.16}, {scale:1, duration:1.2, ease:'power3.out'}, .95)
+          .fromTo('.n2', {opacity:0, x:60, rotation:12}, {opacity:1, x:0, rotation:3, duration:.45, ease:'back.out(1.5)'}, 1.3)
+          .fromTo(dots, {y:-90, opacity:1}, {y:0, opacity:1, duration:.5, stagger:.13, ease:'bounce.out', immediateRender:false}, 1.85)
+          .fromTo('.ae', {scaleY:1}, {scaleY:.8, transformOrigin:'50% 100%', duration:.09, repeat:1, yoyo:true}, 2.02)
+          .set(R, {visibility:'hidden'});
+      };
+      run(.1); box.addEventListener('click', function(){ run(); });
+      G.to('.tdream', {yPercent:-9, ease:'none', scrollTrigger:{trigger:box, start:'top top+=120', end:'bottom top', scrub:true}});
+    }
+    /* cards fall under the tape */
+    ScrollTrigger.batch('.sit', {start:'top 88%', once:true, onEnter:function(es){ G.from(es, {rotation:function(i){ return i % 2 ? 5 : -5; }, transformOrigin:'50% 0', duration:1.1, stagger:.09, ease:'elastic.out(1,.4)', clearProps:'transform'}); }});
+    $$('.spec-row em').forEach(function(m){ G.from(m, {scaleY:.2, transformOrigin:'50% 100%', duration:.6, ease:'elastic.out(1.1,.4)', scrollTrigger:{trigger:m, start:'top 84%'}}); });
+    var st = $('#realstamp'); if(st) new MutationObserver(function(){ G.fromTo(st, {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:.3, delay:.35, ease:'power4.in', overwrite:true, clearProps:'transform,opacity'}); }).observe(st, {childList:true, characterData:true, subtree:true});
+    if(trn) G.fromTo(trn, {clipPath:'inset(0 0 0 100%)'}, {clipPath:'inset(0 0 0 0%)', duration:.9, ease:'power3.out', scrollTrigger:{trigger:trn, start:'top 86%'}});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>
